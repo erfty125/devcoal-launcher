@@ -144,7 +144,7 @@ so it shows up immediately in the launcher.
     edge-to-edge launcher with **themed system bars** (white status-bar icons; the navigation bar
     shares the bottom-navigation color).
 
-### 🎮 Player experience & customization
+### 🎮 Player ahh experience & customization
 
 The launcher now surfaces the settings players actually want, without diving into the engine's
 tiny in-game touch menus:
