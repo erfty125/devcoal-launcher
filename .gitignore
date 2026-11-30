@@ -14,3 +14,4 @@ captures
 /doom/release
 /doom/.externalNativeBuild
 /doom/src/main/obj
+/doom/src/main/objs
