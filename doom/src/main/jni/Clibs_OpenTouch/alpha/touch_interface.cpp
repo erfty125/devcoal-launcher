@@ -39,7 +39,7 @@ void TouchInterface::createControls(std::string filesPath)
 
     //Menu -------------------------------------------
     //------------------------------------------------------
-    tcMenuMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 2, 2), "back_button", KEY_BACK_BUTTON));
+    tcMenuMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 6, 6), "back_button", KEY_BACK_BUTTON));
     tcMenuMain->addControl(new touchcontrols::Button("down_arrow", touchcontrols::RectF(20, 13, 23, 16), "arrow_down", PORT_ACT_MENU_DOWN));
     tcMenuMain->addControl(new touchcontrols::Button("up_arrow", touchcontrols::RectF(20, 10, 23, 13), "arrow_up", PORT_ACT_MENU_UP));
     tcMenuMain->addControl(new touchcontrols::Button("left_arrow", touchcontrols::RectF(17, 13, 20, 16), "arrow_left", PORT_ACT_MENU_LEFT));

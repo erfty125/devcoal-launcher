@@ -162,21 +162,21 @@ void TouchInterface::createControlsDoom(std::string filesPath)
 
     //Menu -------------------------------------------
     //------------------------------------------------------
-    tcMenuMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 2, 2), "back_button", KEY_BACK_BUTTON));
+    tcMenuMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 4, 4), "back_button", KEY_BACK_BUTTON));
     tcMenuMain->addControl(new touchcontrols::Button("down_arrow", touchcontrols::RectF(20, 13, 23, 16), "arrow_down", PORT_ACT_MENU_DOWN));
     tcMenuMain->addControl(new touchcontrols::Button("up_arrow", touchcontrols::RectF(20, 10, 23, 13), "arrow_up", PORT_ACT_MENU_UP));
     tcMenuMain->addControl(new touchcontrols::Button("left_arrow", touchcontrols::RectF(17, 13, 20, 16), "arrow_left", PORT_ACT_MENU_LEFT));
     tcMenuMain->addControl(new touchcontrols::Button("right_arrow", touchcontrols::RectF(23, 13, 26, 16), "arrow_right", PORT_ACT_MENU_RIGHT));
     tcMenuMain->addControl(new touchcontrols::Button("enter", touchcontrols::RectF(0, 10, 6, 16), "enter", PORT_ACT_MENU_SELECT));
-    tcMenuMain->addControl(new touchcontrols::Button("keyboard", touchcontrols::RectF(2, 0, 4, 2), "keyboard", KEY_SHOW_KBRD));
+    tcMenuMain->addControl(new touchcontrols::Button("keyboard", touchcontrols::RectF(4, 0, 6, 2), "keyboard", KEY_SHOW_KBRD));
     // Mouse pointer does not work with SDL
-#if defined(GZDOOM) || defined(ZANDRONUM_30)
+/*#if defined(GZDOOM) || defined(ZANDRONUM_30)
     tcMenuMain->addControl(new touchcontrols::Button("show_mouse", touchcontrols::RectF(4, 0, 6, 2), "mouse2", KEY_USE_MOUSE));
 #endif
 #ifndef CHOC_SETUP
     tcMenuMain->addControl(new touchcontrols::Button("gamepad", touchcontrols::RectF(22, 0, 24, 2), "gamepad", KEY_SHOW_GAMEPAD));
     tcMenuMain->addControl(new touchcontrols::Button("gyro", touchcontrols::RectF(24, 0, 26, 2), "gyro", KEY_SHOW_GYRO));
-    tcMenuMain->addControl(new touchcontrols::Button("load_save_touch", touchcontrols::RectF(20, 0, 22, 2), "touchscreen_save", KEY_LOAD_SAVE_CONTROLS));
+ //   tcMenuMain->addControl(new touchcontrols::Button("load_save_touch", touchcontrols::RectF(20, 0, 22, 2), "touchscreen_save", KEY_LOAD_SAVE_CONTROLS));
 #endif
 
 #if defined(GZDOOM) || defined(ZANDRONUM_30)
@@ -192,7 +192,7 @@ void TouchInterface::createControlsDoom(std::string filesPath)
     brightnessSlide->signal_action.connect(sigc::mem_fun(this, &TouchInterface::brightnessSlideMouse));
     tcMenuMain->addControl(brightnessSlide);
 #endif
-
+*/
     tcMenuMain->signal_button.connect(sigc::mem_fun(this, &TouchInterface::menuButton));
     tcMenuMain->setAlpha(0.8);
     tcMenuMain->setFixAspect(true);
@@ -200,23 +200,23 @@ void TouchInterface::createControlsDoom(std::string filesPath)
     //Game -------------------------------------------
     //------------------------------------------------------
     tcGameMain->setAlpha(touchSettings.alpha);
-    tcGameMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 2, 2), "back_button", KEY_BACK_BUTTON, false, false, "Show menu"));
-    tcGameMain->addControl(new touchcontrols::Button("attack", touchcontrols::RectF(20, 7, 23, 10), "shoot", KEY_SHOOT, false, false, "Attack!"));
-    tcGameMain->addControl(new touchcontrols::Button("attack2", touchcontrols::RectF(3, 5, 6, 8), "shoot", KEY_SHOOT, false, true, "Attack! (duplicate)"));
+    tcGameMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(10, 0, 12, 2), "back_button", KEY_BACK_BUTTON, false, false, "Show menu"));
+    tcGameMain->addControl(new touchcontrols::Button("attack", touchcontrols::RectF(0, 0, 5, 5), "shoot", KEY_SHOOT, false, false, "Attack!"));
+    tcGameMain->addControl(new touchcontrols::Button("attack_alt", touchcontrols::RectF(23, 0, 26, 5), "shoot_alt", PORT_ACT_ALT_ATTACK, false, false, "altattack"));
 
-    tcGameMain->addControl(new touchcontrols::Button("use", touchcontrols::RectF(23, 6, 26, 9), "use", PORT_ACT_USE, false, false, "Use/Open"));
-    tcGameMain->addControl(new touchcontrols::Button("quick_save", touchcontrols::RectF(24, 0, 26, 2), "save", PORT_ACT_QUICKSAVE, false, false, "Quick save"));
-    tcGameMain->addControl(new touchcontrols::Button("quick_load", touchcontrols::RectF(20, 0, 22, 2), "load", PORT_ACT_QUICKLOAD, false, false, "Quick load"));
-    tcGameMain->addControl(new touchcontrols::Button("map", touchcontrols::RectF(2, 0, 4, 2), "map", PORT_ACT_MAP, false, false, "Show map"));
-    tcGameMain->addControl(new touchcontrols::Button("keyboard", touchcontrols::RectF(8, 0, 10, 2), "keyboard", KEY_SHOW_KBRD, false, false, "Show keyboard"));
-    tcGameMain->addControl(new touchcontrols::Button("show_mouse", touchcontrols::RectF(4, 0, 6, 2), "mouse2", KEY_USE_MOUSE, false, true, "Use mouse"));
+ //   tcGameMain->addControl(new touchcontrols::Button("use", touchcontrols::RectF(23, 0, 26, 5), "use", PORT_ACT_USE, false, false, "Use/Open"));
+    tcGameMain->addControl(new touchcontrols::Button("quick_save", touchcontrols::RectF(14, 0, 16, 2), "save", PORT_ACT_QUICKSAVE, false, false, "Quick save"));
+    tcGameMain->addControl(new touchcontrols::Button("quick_load", touchcontrols::RectF(14, 2, 16, 4), "load", PORT_ACT_QUICKLOAD, false, false, "Quick load"));
+//    tcGameMain->addControl(new touchcontrols::Button("map", touchcontrols::RectF(2, 0, 4, 2), "map", PORT_ACT_MAP, false, false, "Show map"));
+//    tcGameMain->addControl(new touchcontrols::Button("keyboard", touchcontrols::RectF(8, 0, 10, 2), "keyboard", KEY_SHOW_KBRD, false, false, "Show keyboard"));
+  //  tcGameMain->addControl(new touchcontrols::Button("show_mouse", touchcontrols::RectF(4, 0, 6, 2), "mouse2", KEY_USE_MOUSE, false, true, "Use mouse"));
 
-    tcGameMain->addControl(new touchcontrols::Button("mp_chat", touchcontrols::RectF(18, 0, 20, 2), "chat", PORT_ACT_MP_SAY, false, true, "Multiplayer chat"));
+  //  tcGameMain->addControl(new touchcontrols::Button("mp_chat", touchcontrols::RectF(18, 0, 20, 2), "chat", PORT_ACT_MP_SAY, false, true, "Multiplayer chat"));
 
 
-#if defined(RETRO_DOOM) || defined(CHOCOLATE) || defined (PRBOOM_DOOM)
-    tcGameMain->addControl(new touchcontrols::Button("gamma", touchcontrols::RectF(17, 0, 19, 2), "gamma", PORT_ACT_GAMMA, false, false, "Gamma"));
-#endif
+//#if defined(RETRO_DOOM) || defined(CHOCOLATE) || defined (PRBOOM_DOOM)
+//    tcGameMain->addControl(new touchcontrols::Button("gamma", touchcontrols::RectF(17, 0, 19, 6), "gamma", PORT_ACT_GAMMA, false, false, "Gamma"));
+//#endif
 
     bool hideJump = true;
     bool hideInventory = true;
@@ -250,12 +250,12 @@ void TouchInterface::createControlsDoom(std::string filesPath)
 
     tcGameMain->addControl(runButton); // Common run button created in touch_interface_base
 
-    tcGameMain->addControl(new touchcontrols::Button("show_custom", touchcontrols::RectF(0, 7, 2, 9), "custom_show", KEY_SHOW_CUSTOM, false, true, "Show custom"));
-    tcGameMain->addControl(new touchcontrols::Button("show_weapons", touchcontrols::RectF(12, 14, 14, 16), "show_weapons", KEY_SHOW_WEAPONS, false, false, "Show numbers"));
-    tcGameMain->addControl(new touchcontrols::Button("next_weapon", touchcontrols::RectF(0, 3, 3, 5), "next_weap", PORT_ACT_NEXT_WEP, false, false, "Next weapon"));
-    tcGameMain->addControl(new touchcontrols::Button("prev_weapon", touchcontrols::RectF(0, 5, 3, 7), "prev_weap", PORT_ACT_PREV_WEP, false, false, "Prev weapon"));
-    tcGameMain->addControl(new touchcontrols::Button("console", touchcontrols::RectF(6, 0, 8, 2), "tild", PORT_ACT_CONSOLE, false, true, "Console"));
-    tcGameMain->addControl(new touchcontrols::Button("gyro_toggle", touchcontrols::RectF(17, 3, 19, 5), "gyro", PORT_ACT_GYRO_TOGGLE, false, true, "Gyro Smart Toggle"));
+//    tcGameMain->addControl(new touchcontrols::Button("show_custom", touchcontrols::RectF(0, 7, 2, 9), "custom_show", KEY_SHOW_CUSTOM, false, true, "Show custom"));
+ //   tcGameMain->addControl(new touchcontrols::Button("show_weapons", touchcontrols::RectF(12, 14, 14, 16), "show_weapons", KEY_SHOW_WEAPONS, false, false, "Show numbers"));
+    tcGameMain->addControl(new touchcontrols::Button("next_weapon", touchcontrols::RectF(20, 0, 23, 3), "next_weap", PORT_ACT_NEXT_WEP, false, false, "Next weapon"));
+    tcGameMain->addControl(new touchcontrols::Button("prev_weapon", touchcontrols::RectF(20, 3, 23, 6), "prev_weap", PORT_ACT_PREV_WEP, false, false, "Prev weapon"));
+ //   tcGameMain->addControl(new touchcontrols::Button("console", touchcontrols::RectF(6, 0, 8, 2), "tild", PORT_ACT_CONSOLE, false, true, "Console"));
+ //   tcGameMain->addControl(new touchcontrols::Button("gyro_toggle", touchcontrols::RectF(17, 3, 19, 5), "gyro", PORT_ACT_GYRO_TOGGLE, false, true, "Gyro Smart Toggle"));
 
     touchcontrols::ButtonGrid *dpad = new touchcontrols::ButtonGrid("dpad_move", touchcontrols::RectF(6, 3, 12, 7), "", 3, 2, true, "Movement btns (WASD)");
 
@@ -265,15 +265,15 @@ void TouchInterface::createControlsDoom(std::string filesPath)
     dpad->addCell(1, 1, "direction_down", PORT_ACT_BACK);
     tcGameMain->addControl(dpad);
 
-    touchJoyRight = new touchcontrols::TouchJoy("touch", touchcontrols::RectF(17, 4, 26, 16), "look_arrow", "fixed_stick_circle");
+    touchJoyRight = new touchcontrols::TouchJoy("touch", touchcontrols::RectF(15, 7, 26, 16), "look_arrow", "fixed_stick_circle");
     tcGameMain->addControl(touchJoyRight);
     touchJoyRight->signal_move.connect(sigc::mem_fun(this, &TouchInterface::rightStick));
     touchJoyRight->signal_double_tap.connect(sigc::mem_fun(this, &TouchInterface::rightDoubleTap));
 
-    touchJoyLeft = new touchcontrols::TouchJoy("stick", touchcontrols::RectF(0, 7, 8, 16), "strafe_arrow", "fixed_stick_circle");
+    touchJoyLeft = new touchcontrols::TouchJoy("stick", touchcontrols::RectF(2, 8, 10, 15), "strafe_arrow", "fixed_stick_circle");
     tcGameMain->addControl(touchJoyLeft);
     touchJoyLeft->signal_move.connect(sigc::mem_fun(this, &TouchInterface::leftStick));
-    touchJoyLeft->signal_double_tap.connect(sigc::mem_fun(this, &TouchInterface::leftDoubleTap));
+  //  touchJoyLeft->signal_double_tap.connect(sigc::mem_fun(this, &TouchInterface::leftDoubleTap));
 
 #if 1
     // SWAPFIX
@@ -281,8 +281,8 @@ void TouchInterface::createControlsDoom(std::string filesPath)
     touchJoyRight->registerTouchJoySWAPFIX(touchJoyLeft);
 #endif
 
-    tcGameMain->signal_button.connect(sigc::mem_fun(this, &TouchInterface::gameButton));
-    tcGameMain->signal_settingsButton.connect(sigc::mem_fun(this, &TouchInterface::gameSettingsButton));
+   tcGameMain->signal_button.connect(sigc::mem_fun(this, &TouchInterface::gameButton));
+   tcGameMain->signal_settingsButton.connect(sigc::mem_fun(this, &TouchInterface::gameSettingsButton));
 
     //Weapons -------------------------------------------
     //------------------------------------------------------

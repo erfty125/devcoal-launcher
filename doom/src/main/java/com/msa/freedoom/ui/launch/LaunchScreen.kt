@@ -75,8 +75,11 @@ fun LaunchScreen(
     val scope = rememberCoroutineScope()
     var showModPicker by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) { state.initialize() }
-
+  //  LaunchedEffect(Unit) { state.initialize() }
+LaunchedEffect(Unit) {
+    state.initialize()
+    state.maybeAutoLaunch() 
+}
     if (state.isPreparing) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -642,4 +645,3 @@ private fun ExtraArgsField(state: LaunchState) {
         },
     )
 }
-

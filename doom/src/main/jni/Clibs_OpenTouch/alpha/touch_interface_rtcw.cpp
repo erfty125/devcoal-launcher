@@ -134,7 +134,7 @@ void TouchInterface::createControls(std::string filesPath)
     //Game -------------------------------------------
     //------------------------------------------------------
     tcGameMain->setAlpha(touchSettings.alpha);
-    tcGameMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 2, 2), "back_button", KEY_BACK_BUTTON, false, false, "Show menu"));
+    tcGameMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 4, 7), "back_button", KEY_BACK_BUTTON, false, false, "Show menu"));
     tcGameMain->addControl(new touchcontrols::Button("attack", touchcontrols::RectF(20, 7, 23, 10), "shoot", KEY_SHOOT, false, false, "Attack!"));
     tcGameMain->addControl(new touchcontrols::Button("attack2", touchcontrols::RectF(3, 5, 6, 8), "shoot", KEY_SHOOT, false, true, "Attack! (duplicate)"));
     tcGameMain->addControl(new touchcontrols::Button("attack_alt", touchcontrols::RectF(21, 5, 23, 7), "shoot_alt", PORT_ACT_ALT_ATTACK, false, false, "Alt attack"));
@@ -329,7 +329,7 @@ void TouchInterface::createControls(std::string filesPath)
     tcMouse->addControl(mouseMouseMenu);
     mouseMouseMenu->signal_action.connect(sigc::mem_fun(this, &TouchInterface::mouseMove));
 
-    tcMouse->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 2, 2), "back_button", KEY_BACK_BUTTON, false, false, "Back"));
+    tcMouse->addControl(new touchcontrols::Button("back", touchcontrols::RectF(0, 0, 6, 6), "back_button", KEY_BACK_BUTTON, false, false, "Back"));
     tcMouse->addControl(new touchcontrols::Button("hide_mouse", touchcontrols::RectF(4, 0, 6, 2), "mouse2", KEY_USE_MOUSE, false, false, "Hide mouse"));
     tcMouse->setAlpha(0.9);
     tcMouse->signal_button.connect(sigc::mem_fun(this, &TouchInterface::mouseButton));

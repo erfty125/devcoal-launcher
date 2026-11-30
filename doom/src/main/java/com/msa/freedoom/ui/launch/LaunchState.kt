@@ -48,6 +48,16 @@ class LaunchState(private val activity: Activity) {
 
     fun dismissError() { errorMessage = null }
 
+private var autoLaunchConsumed = false
+
+    suspend fun maybeAutoLaunch() {
+        if (autoLaunchConsumed) return
+        autoLaunchConsumed = true
+        if (selectedGame != null && !isPreparing && !isLaunching) {
+            launchGame()
+        }
+    }
+
     /** First-run unpack + initial scan. Replaces the legacy 10-second restart hack. */
     suspend fun initialize() {
         if (initialized) return
@@ -221,7 +231,7 @@ class LaunchState(private val activity: Activity) {
             putExtra("res_div", AppSettings.getIntOption(activity, "gzdoom_res_div", 1))
             putExtra("game_path", base)
             putExtra("game", "com.msa.freedoom")
-            putExtra("args", buildLaunchArgs(game.iwadArgs, buildModArgs(selectedMods) + goreArgs + engineArgs, extraArgs, base))
+            putExtra("args", buildLaunchArgs(game.iwadArgs, buildModArgs(selectedMods) + goreArgs + engineArgs, extraArgs+ "-file /sdcard/Freedoom/uzdoom/devcoal.pk3 -config /sdcard/Freedoom/uzdoom/autoexec.cfg", base))
         }
         activity.startActivity(intent)
     }
