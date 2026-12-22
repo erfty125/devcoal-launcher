@@ -201,10 +201,10 @@ void TouchInterface::createControlsDoom(std::string filesPath)
     //------------------------------------------------------
     tcGameMain->setAlpha(touchSettings.alpha);
     tcGameMain->addControl(new touchcontrols::Button("back", touchcontrols::RectF(10, 0, 12, 2), "back_button", KEY_BACK_BUTTON, false, false, "Show menu"));
-    tcGameMain->addControl(new touchcontrols::Button("attack", touchcontrols::RectF(0, 0, 5, 5), "shoot", KEY_SHOOT, false, false, "Attack!"));
-    tcGameMain->addControl(new touchcontrols::Button("attack_alt", touchcontrols::RectF(23, 0, 26, 5), "shoot_alt", PORT_ACT_ALT_ATTACK, false, false, "altattack"));
+    tcGameMain->addControl(new touchcontrols::Button("attack", touchcontrols::RectF(0, 0, 5, 2), "shoot", KEY_SHOOT, false, false, "Attack!"));
+    tcGameMain->addControl(new touchcontrols::Button("attack_alt", touchcontrols::RectF(0, 2, 5, 5), "shoot_alt", PORT_ACT_ALT_ATTACK, false, false, "altattack"));
 
- //   tcGameMain->addControl(new touchcontrols::Button("use", touchcontrols::RectF(23, 0, 26, 5), "use", PORT_ACT_USE, false, false, "Use/Open"));
+    tcGameMain->addControl(new touchcontrols::Button("jump", touchcontrols::RectF(23, 0, 26, 5), "jump", PORT_ACT_JUMP, false, false, "Jump"));
     tcGameMain->addControl(new touchcontrols::Button("quick_save", touchcontrols::RectF(14, 0, 16, 2), "save", PORT_ACT_QUICKSAVE, false, false, "Quick save"));
     tcGameMain->addControl(new touchcontrols::Button("quick_load", touchcontrols::RectF(14, 2, 16, 4), "load", PORT_ACT_QUICKLOAD, false, false, "Quick load"));
 //    tcGameMain->addControl(new touchcontrols::Button("map", touchcontrols::RectF(2, 0, 4, 2), "map", PORT_ACT_MAP, false, false, "Show map"));
